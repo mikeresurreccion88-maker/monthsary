@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    width:100vw;
+    height:100vh;
+    font-family:'Georgia',serif;
+    background:linear-gradient(to bottom,#ff758c,#ff7eb3);
+    overflow:hidden;
+}
+
+/* ===== PASSWORD SCREEN ===== */
+#lock{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(to bottom,#ff758c,#ff7eb3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:10;
+}
+
+.lock-box{
+    background:#fff;
+    padding:30px;
+    width:300px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,.3);
+}
+
+.lock-box h2{color:#ff4b5c;margin-bottom:8px}
+.lock-box p{font-size:13px;color:#555;margin-bottom:14px}
+
+.lock-box input{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    text-align:center;
+    font-size:16px;
+    margin-bottom:12px;
+}
+
+.lock-box button{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    background:#ff4b5c;
+    color:#fff;
+    font-size:15px;
+    cursor:pointer;
+}
+
+/* ===== CARD ===== */
+.card-container{
+    width:100vw;
+    height:100vh;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    cursor:pointer;
+}
+
+.card{
+    background:#fff;
+    width:min(90vw,480px);
+    height:min(90vh,680px);
+    border-radius:22px;
+    padding:24px;
+    text-align:center;
+    overflow-y:auto;
+    box-shadow:0 20px 40px rgba(0,0,0,.3);
+    animation:fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(20px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+h2{color:#ff4b5c;margin-bottom:6px}
+
+.date{
+    font-size:12px;
+    color:#777;
+    margin-bottom:12px;
+}
+
+img{
+    width:100%;
+    border-radius:14px;
+    margin:10px 0;
+}
+
+#caption{
+    font-size:13px;
+    color:#ff4b5c;
+    margin-bottom:12px;
+    font-style:italic;
+}
+
+.message{
+    font-size:14px;
+    color:#444;
+    text-align:justify;
+    line-height:1.6;
+    white-space:pre-line;
+}
+
+.signature{
+    margin-top:16px;
+    color:#ff4b5c;
+    font-weight:bold;
+    text-align:right;
+}
+
+.tap{
+    position:absolute;
+    bottom:20px;
+    color:#fff;
+    font-size:13px;
+    opacity:.85;
+}
+
+/* ===== FLOATING HEARTS ===== */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    pointer-events:none;
+    animation:floatUp 6s linear forwards;
+    opacity:.9;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(0);opacity:1}
+    to{transform:translateY(-100vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div id="lock">
+    <div class="lock-box">
+        <h2>🔐 For youu, My Love</h2>
+        <p>Enter our special password 💖</p>
+        <input type="password" id="pass" placeholder="Password">
+        <button onclick="unlock()">Unlock</button>
+    </div>
+</div>
+
+<!-- CARD -->
+<div class="card-container" id="card">
+    <div class="card">
+        <h2>Happy Monthsary ❤️</h2>
+
+        <div class="date">
+            October 18 • 3:42 PM<br>
+           
+        </div>
+
+        <img id="slide" src="pic1.jpg">
+        <div id="caption">Our very first memory 💖</div>
+
+        <div class="message" id="type"></div>
+
+        <div class="signature">
+            Always yours,<br>
+            mikeee ❤️
+        </div>
+    </div>
+
+    <div class="tap">Tap anywhere 💕</div>
+</div>
+
+<audio id="music" src="song.mp3" loop></audio>
+
+<script>
+/* ===== PASSWORD ===== */
+const PASSWORD="101825";
+
+function unlock(){
+    const input=document.getElementById("pass").value;
+    if(input===PASSWORD){
+        document.getElementById("lock").style.display="none";
+        document.getElementById("card").style.display="flex";
+        startHearts();
+    }else{
+        alert("Wrong password 😝");
+    }
+}
+
+/* ===== MUSIC + TYPEWRITER ===== */
+const music=document.getElementById("music");
+const card=document.getElementById("card");
+
+const msg=`My love,
+
+I still remember how everything started.
+At first, it was just simple conversations,
+small laughs, and moments we didn’t know would mean so much.
+
+From that very first start until today,
+I watched us grow —
+slowly, beautifully, and honestly.
+Hindi ko akalain noon na darating tayo sa puntong ito,
+na magiging ganito kalalim ang pagmamahal ko sa’yo.
+
+Thank you for staying.
+Thank you for choosing me even when it wasn’t easy.
+Thank you for being my safe place,
+my comfort,
+my calm in the middle of chaos.
+
+Today, I look at us and I feel proud.
+Proud of how far we’ve come,
+proud of the love we built,
+and grateful because I get to call you mine.
+
+And this message is not just about the past or the present.
+It’s also about the future.
+
+Sa mga susunod na araw,
+ikaw pa rin ang pipiliin ko.
+Sa mga susunod na buwan,
+mahal pa rin kita.
+Sa mga susunod na taon,
+ikaw pa rin ang uuwian ko.
+
+I want to grow with you,
+dream with you,
+and face life with you.
+No matter what happens,
+I promise to love you genuinely,
+consistently,
+and wholeheartedly.
+
+This is only the beginning of our story,
+and I’m excited to experience every chapter with you.
+
+I love you, now, always and forever. ❤️`;
+
+let i=0;
+function typeMsg(){
+    if(i<msg.length){
+        document.getElementById("type").innerHTML+=msg.charAt(i);
+        i++;
+        setTimeout(typeMsg,30);
+    }
+}
+
+card.onclick=()=>{
+    music.play();
+    if(i===0) typeMsg();
+};
+
+/* ===== SLIDESHOW ===== */
+const images=[
+ "pic1.jpg","pic2.jpg","pic3.jpg","pic4.jpg","pic5.jpg",
+ "pic6.jpg","pic7.jpg","pic8.jpg","pic9.jpg","pic10.jpg",
+ "pic11.jpg","pic12.jpg","pic13.jpg","pic14.jpg","pic15.jpg",
+ "pic16.jpg","pic17.jpg","pic18.jpg","pic19.jpg","pic20.jpg",
+ "pic21.jpg","pic22.jpg","pic23.jpg","pic24.jpg","pic25.jpg",
+ "pic26.jpg","pic27.jpg","pic28.jpg","pic29.jpg","pic30.jpg",
+ "pic31.jpg","pic32.jpg","pic33.jpg","pic34.jpg"
+];
+
+const captions=[
+ "Memory 1 💖","Memory 2 💕","Memory 3 ✨","Memory 4 🥰",
+ "Memory 5 ❤️","Memory 6 💫","Memory 7 💖","Memory 8 💕",
+ "Memory 9 ✨","Memory 10 🥰","Memory 11 ❤️","Memory 12 💫",
+ "Memory 13 💖","Memory 14 💕","Memory 15 ✨","Memory 16 🥰",
+ "Memory 17 ❤️","Memory 18 💫","Memory 19 💖","Memory 20 💕",
+ "Memory 21 ✨","Memory 22 🥰","Memory 23 ❤️","Memory 24 💫",
+ "Memory 25 💖","Memory 26 💕","Memory 27 ✨","Memory 28 🥰",
+ "Memory 29 ❤️","Memory 30 💫","Memory 31 💖","Memory 32 💕",
+ "Memory 33 ✨","Memory 34 🥰"
+];
+
+let idx=0;
+setInterval(()=>{
+    idx=(idx+1)%images.length;
+    slide.src=images[idx];
+    caption.innerText=captions[idx];
+},2500);
+
+/* ===== FLOATING HEARTS ===== */
+const heartEmojis=["❤️","💖","💗","💞","💕"];
+
+function createHeart(){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML=heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(14+Math.random()*24)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+}
+
+function startHearts(){
+    setInterval(createHeart,400);
+}
+</script>
+
+</body>
+</html>
